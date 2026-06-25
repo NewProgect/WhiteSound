@@ -141,17 +141,15 @@
             z-index: 1000; border-bottom: 1px solid var(--border);
         }
         .header-inner {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
             height: 72px;
-            gap: 20px;
         }
         .logo { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -0.5px; white-space: nowrap; }
         .logo span { color: var(--gray); font-weight: 700; }
         .nav-links {
-            display: flex; gap: 28px; align-items: center; justify-content: center;
-            flex-wrap: wrap;
+            display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
         }
         .nav-links a {
             font-weight: 500; color: var(--text-secondary); font-size: 0.95rem;
@@ -467,15 +465,81 @@
 
         footer { background: var(--footer-bg); text-align: center; padding: 35px 0; color: var(--text-secondary); border-top: 1px solid var(--border); }
 
+        /* ========== АДАПТИВНОСТЬ ========== */
+        @media (max-width: 992px) {
+            .section-title { font-size: 2.4rem; margin-bottom: 40px; }
+            .services-grid, .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+            .blog-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        }
+
         @media (max-width: 768px) {
-            .header-inner { grid-template-columns: auto 1fr auto; gap: 10px; }
-            .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--surface); flex-direction: column; justify-content: center; gap: 32px; transition: right 0.3s; padding: 40px; z-index: 1001; }
+            .header-inner {
+                position: relative;
+                justify-content: space-between;
+            }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 260px; height: 100vh;
+                background: var(--surface); flex-direction: column; justify-content: center;
+                gap: 28px; transition: right 0.3s; padding: 40px 24px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5); z-index: 1001;
+            }
             .nav-links.active { right: 0; }
-            .burger { display: flex; }
+            .burger { display: flex; z-index: 1002; }
             .header-actions { gap: 10px; }
+            .btn-outline { padding: 8px 20px; font-size: 0.8rem; }
+
+            .hero { min-height: auto; padding: 100px 0 60px; }
             .hero-content { flex-direction: column; text-align: center; }
             .hero-text p { margin-left: auto; margin-right: auto; }
-            .section-title { font-size: 2.2rem; }
+            .hero-text h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+
+            .section-padding { padding: 60px 0; }
+            .section-title { font-size: 2.2rem; margin-bottom: 30px; }
+
+            .counters { padding: 40px 0; }
+            .counter-item .number { font-size: 2.8rem; }
+
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .service-card { padding: 30px 24px; }
+            .service-card i { font-size: 2.5rem; }
+            .service-card h3 { font-size: 1.6rem; }
+
+            .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+            .price-card { padding: 30px 24px; }
+            .price { font-size: 2.5rem; }
+            .old-price { font-size: 1.2rem; }
+
+            .steps { gap: 20px; }
+            .step { flex: 0 1 200px; padding: 25px 20px; }
+
+            .faq-chat { max-width: 100%; }
+            .chat-bubble { max-width: 85%; }
+
+            .blog-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Фиксированные кнопки сдвигаем левее на мобильных */
+            #scrollTop { right: 20px; bottom: 20px; }
+            #themeToggleFixed { right: 20px; bottom: 80px; }
+            .floating-telegram { right: 20px; bottom: 140px; }
+            .floating-share { right: 20px; bottom: 200px; }
+
+            .audio-popup { left: 20px; bottom: 20px; width: 260px; }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner { height: 64px; }
+            .logo { font-size: 1.6rem; }
+            .btn-outline { padding: 6px 16px; font-size: 0.8rem; }
+
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text p { font-size: 1rem; }
+
+            .timer { font-size: 1rem; }
+            .timer span { padding: 3px 8px; }
+
+            .price-wrapper { gap: 8px; }
+            .price { font-size: 2rem; }
+            .old-price { font-size: 1rem; }
         }
     </style>
 </head>
