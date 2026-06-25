@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О студии White Sound</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, sans-serif' font-weight='900' font-size='22' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,700;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #000000;
+            --text: #e0e0e0;
+            --text-secondary: #999999;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+            --card-bg: rgba(255,255,255,0.03);
+            --card-border: rgba(255,255,255,0.08);
+            --header-bg: rgba(0,0,0,0.9);
+            --footer-bg: #000000;
+        }
+        body.light-theme {
+            --bg: #f5f5f5;
+            --text: #111111;
+            --text-secondary: #555555;
+            --white: #000000;
+            --gray: #333333;
+            --card-bg: rgba(0,0,0,0.02);
+            --card-border: rgba(0,0,0,0.08);
+            --header-bg: rgba(245,245,245,0.9);
+            --footer-bg: #f5f5f5;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        header {
+            position:fixed; top:0; left:0; width:100%;
+            background: var(--header-bg); backdrop-filter:blur(12px);
+            z-index:1000; border-bottom:1px solid var(--card-border);
+        }
+        .header-inner { display:flex; justify-content:space-between; align-items:center; height:72px; }
+        .logo { font-size:1.8rem; font-weight:900; color:var(--white); letter-spacing:-0.5px; }
+        .logo span { color:var(--gray); font-weight:700; }
+        .back-link { color: var(--text-secondary); transition: color 0.3s; }
+        .back-link:hover { color: var(--white); }
+        .content { padding-top: 120px; padding-bottom: 60px; }
+        h1 { font-size: 2.5rem; color: var(--white); margin-bottom: 30px; }
+        p { margin-bottom: 20px; color: var(--text-secondary); }
+        footer {
+            background: var(--footer-bg); text-align: center; padding: 30px 0;
+            color: var(--text-secondary); border-top: 1px solid var(--card-border);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">White<span>Sound</span></a>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> На главную</a>
+        </div>
+    </header>
+    <div class="content container">
+        <h1>О студии White Sound</h1>
+        <p>Мы команда профессионалов с опытом более 5 лет. Специализируемся на сведении, мастеринге и продакшне.</p>
+        <p>Наш подход — максимум внимания к деталям и полное погружение в ваш проект. Мы используем аналоговую и цифровую обработку, чтобы добиться уникального звучания.</p>
+        <p>Сотрудничаем с артистами любых жанров: от хип-хопа до симфонической музыки. Гарантируем конфиденциальность и авторские права.</p>
+    </div>
+    <footer>
+        <div class="container">
+            <p>© 2026 White Sound. Качественный звук — наша страсть.</p>
+        </div>
+    </footer>
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme');
+    </script>
+</body>
+</html>

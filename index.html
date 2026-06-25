@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Sound — Профессиональное сведение треков</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, sans-serif' font-weight='900' font-size='22' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,700;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #111111;
+            --border: rgba(255,255,255,0.08);
+            --text: #e0e0e0;
+            --text-secondary: #999999;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+            --accent: #ffffff;
+            --radius: 0px;
+            --transition: 0.3s ease;
+            --hero-gradient: radial-gradient(circle at 30% 40%, #1a1a1a 0%, #0d0d0d 50%, #000000 100%);
+            --card-bg: rgba(255,255,255,0.03);
+            --card-border: rgba(255,255,255,0.08);
+            --card-hover-border: rgba(255,255,255,0.2);
+            --modal-bg: #111111;
+            --modal-border: rgba(255,255,255,0.1);
+            --header-bg: rgba(0,0,0,0.9);
+            --footer-bg: #000000;
+            --counter-bg: #000000;
+            --section-alt-bg: #000000;
+            --input-bg: rgba(255,255,255,0.05);
+            --input-border: rgba(255,255,255,0.1);
+            --shadow: 0 20px 50px rgba(0,0,0,0.8);
+            --btn-shadow: 0 8px 24px rgba(255,255,255,0.05);
+            --btn-hover-shadow: 0 12px 32px rgba(255,255,255,0.15);
+            --scrollbar-bg: #222222;
+            --scrollbar-thumb: #555555;
+        }
+
+        body.light-theme {
+            --bg: #f5f5f5;
+            --surface: #ffffff;
+            --border: rgba(0,0,0,0.08);
+            --text: #111111;
+            --text-secondary: #555555;
+            --white: #000000;
+            --gray: #333333;
+            --hero-gradient: radial-gradient(circle at 30% 40%, #e0e0e0 0%, #d0d0d0 50%, #f5f5f5 100%);
+            --card-bg: rgba(0,0,0,0.02);
+            --card-border: rgba(0,0,0,0.08);
+            --card-hover-border: rgba(0,0,0,0.2);
+            --modal-bg: #ffffff;
+            --modal-border: rgba(0,0,0,0.1);
+            --header-bg: rgba(245,245,245,0.9);
+            --footer-bg: #f5f5f5;
+            --counter-bg: #f5f5f5;
+            --section-alt-bg: #f5f5f5;
+            --input-bg: rgba(0,0,0,0.03);
+            --input-border: rgba(0,0,0,0.1);
+            --shadow: 0 20px 50px rgba(0,0,0,0.1);
+            --btn-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            --btn-hover-shadow: 0 12px 32px rgba(0,0,0,0.12);
+            --scrollbar-bg: #e0e0e0;
+            --scrollbar-thumb: #aaaaaa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: color 0.5s;
+            position: relative;
+            background: var(--bg);
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        header, section, footer, #preloader, #scrollIndicator, button, .modal-overlay {
+            position: relative;
+            z-index: 1;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .section-title {
+            text-align: center; font-size: 2.8rem; font-weight: 700;
+            margin-bottom: 60px; color: var(--white); letter-spacing: -1px;
+        }
+        .section-title span { color: var(--gray); }
+
+        /* прелоадер */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg); display: flex; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; }
+        .preloader-logo {
+            font-size: 3rem; font-weight: 900; color: var(--white);
+            letter-spacing: -0.5px; animation: preloaderPulse 1.5s infinite;
+        }
+        .preloader-logo span { color: var(--gray); font-weight: 700; }
+        @keyframes preloaderPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        #scrollIndicator {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--white), var(--gray));
+            z-index: 9998; width: 0%; transition: width 0.2s linear;
+        }
+
+        /* Шапка */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: var(--header-bg); backdrop-filter: blur(12px);
+            z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            height: 72px;
+            gap: 20px;
+        }
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--white); letter-spacing: -0.5px; white-space: nowrap; }
+        .logo span { color: var(--gray); font-weight: 700; }
+        .nav-links {
+            display: flex; gap: 28px; align-items: center; justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            font-weight: 500; color: var(--text-secondary); font-size: 0.95rem;
+            transition: color var(--transition), transform var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--white); transition: width var(--transition);
+        }
+        .nav-links a:hover { color: var(--white); transform: translateY(-1px); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--white); font-weight: 600; }
+
+        .header-actions {
+            display: flex; align-items: center; gap: 15px; white-space: nowrap;
+        }
+
+        .btn-outline {
+            display: inline-block; border: 2px solid var(--white); color: var(--white);
+            padding: 10px 24px; font-weight: 600; font-size: 0.9rem; background: transparent;
+            cursor: pointer; transition: all 0.4s ease; text-transform: uppercase; letter-spacing: 1px;
+            position: relative; z-index: 1; border-radius: 0;
+        }
+        .btn-outline:hover {
+            background: var(--white); color: #000000 !important;
+            box-shadow: 0 0 25px rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            display: inline-block; background: var(--white); color: var(--bg);
+            padding: 16px 40px; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--white);
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.4s ease; box-shadow: 0 8px 24px rgba(255,255,255,0.1);
+            animation: pulse 2s infinite; border-radius: 0;
+        }
+        .btn-primary:hover {
+            background: transparent; color: var(--white);
+            box-shadow: 0 12px 32px rgba(255,255,255,0.3);
+            transform: translateY(-3px); animation: none;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.3); }
+            70% { box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .burger { display: none; flex-direction: column; cursor: pointer; gap: 6px; }
+        .burger span { width: 28px; height: 3px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: var(--hero-gradient); background-size: 200% 200%;
+            padding-top: 72px; position: relative; overflow: hidden;
+            animation: gradientShift 12s ease infinite;
+        }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hero-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .hero-text { flex: 1 1 500px; }
+        .hero-text h1 { font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: 1.05; color: var(--white); margin-bottom: 24px; letter-spacing: -1px; }
+        .hero-text h1 span { color: var(--gray); display: block; }
+        .hero-text p { font-size: 1.2rem; color: var(--text-secondary); max-width: 500px; margin-bottom: 40px; }
+
+        .counters { background: var(--counter-bg); padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .counters-grid { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; }
+        .counter-item { text-align: center; }
+        .counter-item .number { font-size: 3.5rem; font-weight: 900; color: var(--white); }
+        .counter-item p { color: var(--text-secondary); }
+
+        .services { background: transparent; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .service-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 40px 32px; backdrop-filter: blur(12px); transition: all var(--transition);
+            transform: translateY(20px); opacity: 0;
+            animation: fadeUp 0.8s forwards;
+        }
+        .service-card:nth-child(1) { animation-delay: 0.2s; }
+        .service-card:nth-child(2) { animation-delay: 0.4s; }
+        .service-card:nth-child(3) { animation-delay: 0.6s; }
+        .service-card:nth-child(4) { animation-delay: 0.8s; }
+        .service-card:nth-child(5) { animation-delay: 1.0s; }
+        .service-card:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes fadeUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .service-card:hover {
+            border-color: var(--card-hover-border);
+            transform: translateY(-10px) rotateY(2deg);
+            box-shadow: var(--shadow);
+        }
+        .service-card i {
+            font-size: 3rem; color: var(--gray); margin-bottom: 20px;
+            transition: transform var(--transition);
+        }
+        .service-card:hover i { transform: scale(1.2); }
+        .service-card h3 { font-size: 1.8rem; margin-bottom: 14px; color: var(--white); }
+        .service-card p { color: var(--text-secondary); }
+
+        /* Цены */
+        .pricing { background: transparent; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .price-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 45px 32px; text-align: left; backdrop-filter: blur(12px); transition: all var(--transition);
+            display: flex; flex-direction: column; position: relative;
+        }
+        .price-card.featured { border-color: var(--white); box-shadow: 0 0 30px rgba(255,255,255,0.1); }
+        .price-card:hover { border-color: var(--card-hover-border); transform: translateY(-10px); box-shadow: var(--shadow); }
+        .price-card h3 { font-size: 1.8rem; color: var(--white); margin-bottom: 10px; }
+        .price-wrapper {
+            display: flex; align-items: baseline; gap: 12px; margin: 10px 0 20px;
+            flex-wrap: nowrap; white-space: nowrap;
+        }
+        .price { font-size: 3rem; font-weight: 900; color: var(--white); }
+        .old-price { font-size: 1.4rem; color: var(--text-secondary); text-decoration: line-through; }
+        .price-card ul { margin: 0 0 30px; color: var(--text-secondary); padding-left: 0; list-style: none; }
+        .price-card ul li {
+            margin: 0; padding: 12px 0; border-bottom: 1px solid var(--card-border);
+            display: flex; align-items: center;
+        }
+        .price-card ul li:last-child { border-bottom: none; }
+        .price-card ul li i { margin-right: 10px; color: var(--gray); font-size: 0.9rem; width: 20px; text-align: center; }
+        .price-card .btn-outline { margin-top: auto; align-self: flex-start; }
+
+        .badge {
+            position: absolute;
+            top: -1px;
+            left: 20px;
+            background: var(--white);
+            color: var(--bg);
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: 0;
+            z-index: 2;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--white);
+            color: var(--bg);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: 0;
+            z-index: 2;
+        }
+
+        /* Таймер (компактный) */
+        .timer {
+            text-align: center; margin: 10px 0 30px; font-size: 1.2rem;
+            color: var(--white); font-weight: 500;
+        }
+        .timer span {
+            background: var(--card-bg); padding: 4px 10px; border: 1px solid var(--card-border);
+            margin: 0 3px; font-weight: 700;
+        }
+
+        /* Процесс */
+        .process { background: transparent; }
+        .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+        .step {
+            flex: 0 1 240px; text-align: center; padding: 35px 25px;
+            background: var(--card-bg); border: 1px solid var(--card-border); transition: all var(--transition);
+            position: relative; cursor: pointer;
+        }
+        .step:hover { border-color: var(--card-hover-border); transform: translateY(-8px); }
+        .step .step-number {
+            width: 60px; height: 60px; border-radius: 50%; background: var(--white);
+            color: var(--bg); font-weight: 900; font-size: 1.8rem;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+        }
+        .step h4 { color: var(--white); margin-bottom: 10px; }
+        .step p { color: var(--text-secondary); }
+        .step .step-detail {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--modal-bg);
+            border: 1px solid var(--modal-border);
+            padding: 12px 20px;
+            width: 220px;
+            color: var(--text);
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        .step:hover .step-detail {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 10px);
+        }
+
+        /* FAQ в виде чата */
+        .faq { background: transparent; }
+        .faq-chat { display: flex; flex-direction: column; gap: 16px; max-width: 800px; margin: 0 auto; }
+        .chat-message { display: flex; align-items: flex-end; gap: 12px; }
+        .chat-message.user { justify-content: flex-end; }
+        .chat-message .avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .chat-bubble {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 15px 20px; max-width: 70%; position: relative;
+        }
+        .chat-message.user .chat-bubble { background: var(--modal-bg); border-color: var(--modal-border); }
+        .chat-bubble p { color: var(--text); margin: 0; }
+        .chat-bubble .time { font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; display: block; }
+
+        /* Блог */
+        .blog { background: transparent; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .blog-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 30px; backdrop-filter: blur(12px); transition: all var(--transition);
+            display: block; color: inherit; text-decoration: none;
+        }
+        .blog-card:hover { border-color: var(--card-hover-border); transform: translateY(-8px); box-shadow: var(--shadow); }
+        .blog-card h4 { color: var(--white); margin-bottom: 12px; }
+        .blog-card p { color: var(--text-secondary); margin-bottom: 15px; }
+        .blog-card span { color: var(--gray); font-weight: 600; }
+
+        /* Всплывающий плеер */
+        .audio-popup {
+            position: fixed; bottom: 30px; left: 30px; z-index: 999;
+            background: var(--modal-bg); border: 1px solid var(--modal-border);
+            padding: 20px; display: none; width: 300px; box-shadow: var(--shadow);
+        }
+        .audio-popup.active { display: block; }
+        .audio-popup audio { width: 100%; margin-top: 10px; }
+        .audio-close {
+            position: absolute; top: 5px; right: 10px; background: none;
+            border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem;
+        }
+
+        /* Фиксированные кнопки */
+        #scrollTop {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 50px; height: 50px;
+            border-radius: 50%; background: var(--white); color: var(--bg); border: none;
+            font-size: 1.5rem; cursor: pointer; opacity: 0; visibility: hidden;
+            transition: all 0.4s; box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            display: flex; align-items: center; justify-content: center; transform: scale(0.8);
+        }
+        #scrollTop.visible { opacity: 1; visibility: visible; transform: scale(1); }
+        #scrollTop:hover { transform: scale(1.15); }
+
+        #themeToggleFixed {
+            position: fixed; bottom: 90px; right: 30px; z-index: 1000; width: 50px; height: 50px;
+            border-radius: 50%; background: var(--white); color: var(--bg); border: none;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        #themeToggleFixed:hover { transform: scale(1.1); }
+
+        .floating-telegram, .floating-share {
+            position: fixed; right: 30px; width: 50px; height: 50px;
+            border-radius: 50%; color: var(--bg); display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s; z-index: 1001; border: none; cursor: pointer;
+        }
+        .floating-telegram { bottom: 150px; background: var(--white); animation: floatPulse 2s infinite; }
+        .floating-share { bottom: 210px; background: var(--white); animation: floatPulse 2s infinite 0.5s; }
+        @keyframes floatPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); } 70% { box-shadow: 0 0 0 18px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+        .floating-telegram:hover, .floating-share:hover { transform: scale(1.15); animation: none; }
+
+        /* Модальные окна */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--modal-bg); border: 1px solid var(--modal-border);
+            padding: 45px 40px; max-width: 450px; width: 90%; text-align: center;
+            box-shadow: var(--shadow); animation: modalIn 0.4s ease;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(40px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal h3 { font-size: 2rem; margin-bottom: 15px; color: var(--white); }
+        .modal p { color: var(--text-secondary); margin-bottom: 30px; }
+        .contact-options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .contact-item {
+            display: flex; align-items: center; gap: 12px; background: var(--card-bg);
+            padding: 15px 22px; cursor: pointer; transition: all var(--transition);
+            border: 1px solid var(--card-border);
+        }
+        .contact-item:hover { background: rgba(255,255,255,0.05); border-color: var(--card-hover-border); }
+        .contact-item i { font-size: 1.6rem; color: var(--gray); }
+        .contact-item span { font-weight: 600; color: var(--white); }
+        .copy-feedback { font-size: 0.9rem; color: var(--gray); margin-top: 10px; opacity: 0; transition: opacity 0.3s; }
+        .copy-feedback.show { opacity: 1; }
+        .modal-close {
+            margin-top: 25px; background: transparent; border: 1px solid var(--modal-border);
+            color: var(--text-secondary); padding: 12px 32px; font-weight: 600; cursor: pointer;
+            transition: all var(--transition); border-radius: 0;
+        }
+        .modal-close:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.05); }
+
+        footer { background: var(--footer-bg); text-align: center; padding: 35px 0; color: var(--text-secondary); border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            .header-inner { grid-template-columns: auto 1fr auto; gap: 10px; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--surface); flex-direction: column; justify-content: center; gap: 32px; transition: right 0.3s; padding: 40px; z-index: 1001; }
+            .nav-links.active { right: 0; }
+            .burger { display: flex; }
+            .header-actions { gap: 10px; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <div id="preloader"><div class="preloader-logo">White<span>Sound</span></div></div>
+    <div id="scrollIndicator"></div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">White<span>Sound</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#pricing">Цены</a></li>
+                <li><a href="#process">Процесс</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#blog">Блог</a></li>
+                <li><a href="about.html">О студии</a></li>
+                <li><a href="#" class="contacts-link">Контакты</a></li>
+            </ul>
+            <div class="header-actions">
+                <a href="#" class="btn-outline order-btn">Заказать</a>
+                <div class="burger" id="burger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text" data-aos="fade-right">
+                <h1>Профессиональное <span>сведение</span> треков</h1>
+                <p>Превращаем демо в готовые релизы. Онлайн услуги по сведению, мастерингу и саунд-дизайну для артистов любого уровня.</p>
+                <a href="#" class="btn-primary order-btn">Заказать сведение</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="counters" id="counters">
+        <div class="container counters-grid" data-aos="fade-up">
+            <div class="counter-item"><div class="number">200+</div><p>Сведённых треков</p></div>
+            <div class="counter-item"><div class="number">80+</div><p>Довольных клиентов</p></div>
+            <div class="counter-item"><div class="number">5 лет</div><p>Опыта</p></div>
+        </div>
+    </section>
+
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Наши <span>услуги</span></h2>
+            <div class="services-grid">
+                <div class="service-card"><i class="fas fa-sliders"></i><h3>Сведение</h3><p>Чистый микс: эквализация, компрессия, пространство и динамика.</p></div>
+                <div class="service-card"><i class="fas fa-wave-square"></i><h3>Мастеринг</h3><p>Финальная полировка для стримингов и клубного звучания.</p></div>
+                <div class="service-card"><i class="fas fa-microphone-lines"></i><h3>Продакшн</h3><p>Полный цикл: аранжировка, запись, сведение, мастеринг.</p></div>
+                <div class="service-card"><i class="fas fa-music"></i><h3>Сведение вокала</h3><p>Профессиональная обработка вокала: тюн, комп, эффекты.</p></div>
+                <div class="service-card"><i class="fas fa-compact-disc"></i><h3>Мастеринг альбома</h3><p>Единое звучание всех треков, подготовка к релизу.</p></div>
+                <div class="service-card"><i class="fas fa-drum"></i><h3>Создание минуса</h3><p>Аранжировка и сведение инструментала под ваш стиль.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing section-padding" id="pricing">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Пакеты <span>услуг</span></h2>
+            <div class="timer" id="timer">
+                До конца акции: <span id="days">02</span>д <span id="hours">00</span>ч <span id="minutes">00</span>м <span id="seconds">00</span>с
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card" data-aos="flip-left">
+                    <span class="discount-badge">–50%</span>
+                    <h3>Сведение</h3>
+                    <div class="price-wrapper">
+                        <span class="price">от 750₽</span>
+                        <span class="old-price">1500₽</span>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> До 24 дорожек</li>
+                        <li><i class="fas fa-check"></i> 2 бесплатные правки</li>
+                        <li><i class="fas fa-check"></i> Срок 2–3 дня</li>
+                        <li><i class="fas fa-check"></i> Экспорт в WAV/MP3</li>
+                        <li><i class="fas fa-check"></i> Базовая синхронизация</li>
+                    </ul>
+                    <a href="#" class="btn-outline order-btn">Заказать</a>
+                </div>
+                <div class="price-card featured" data-aos="flip-left" data-aos-delay="100">
+                    <span class="badge">Популярное</span>
+                    <span class="discount-badge">–50%</span>
+                    <h3>Сведение + Мастеринг</h3>
+                    <div class="price-wrapper">
+                        <span class="price">от 1250₽</span>
+                        <span class="old-price">2500₽</span>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Неограниченное число дорожек</li>
+                        <li><i class="fas fa-check"></i> 3 правки</li>
+                        <li><i class="fas fa-check"></i> Подготовка к стримингам</li>
+                        <li><i class="fas fa-check"></i> Аналоговая эмуляция</li>
+                        <li><i class="fas fa-check"></i> ISRC-коды (по запросу)</li>
+                    </ul>
+                    <a href="#" class="btn-outline order-btn">Заказать</a>
+                </div>
+                <div class="price-card" data-aos="flip-left" data-aos-delay="200">
+                    <span class="discount-badge">–50%</span>
+                    <h3>Полный продакшн</h3>
+                    <div class="price-wrapper">
+                        <span class="price">от 2500₽</span>
+                        <span class="old-price">5000₽</span>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Создание аранжировки</li>
+                        <li><i class="fas fa-check"></i> Запись / подбор вокала</li>
+                        <li><i class="fas fa-check"></i> Сведение + мастеринг</li>
+                        <li><i class="fas fa-check"></i> Неограниченные правки</li>
+                        <li><i class="fas fa-check"></i> Эксклюзивные права</li>
+                    </ul>
+                    <a href="#" class="btn-outline order-btn">Заказать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process section-padding" id="process">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Как мы <span>работаем</span></h2>
+            <div class="steps" data-aos="fade-up">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Вы присылаете трек</h4>
+                    <p>Загружаете файлы через форму или Telegram.</p>
+                    <div class="step-detail">Мы принимаем WAV, MP3, проекты DAW. Размер не ограничен.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Сведение / мастеринг</h4>
+                    <p>Я работаю над вашим материалом.</p>
+                    <div class="step-detail">Используем аналоговые и цифровые обработки. Срок — 2–3 дня.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Правки и утверждение</h4>
+                    <p>Вносим корректировки до 100% результата.</p>
+                    <div class="step-detail">До 3 бесплатных правок. Оперативная связь 24/7.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Готовый релиз</h4>
+                    <p>Вы получаете финальный файл в нужном формате.</p>
+                    <div class="step-detail">WAV, MP3, DDP-образ для завода. Отправка мгновенная.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq section-padding" id="faq">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Частые <span>вопросы</span></h2>
+            <div class="faq-chat" data-aos="fade-up">
+                <div class="chat-message user">
+                    <div class="chat-bubble">
+                        <p>Как быстро выполняется заказ?</p>
+                        <span class="time">12:34</span>
+                    </div>
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                </div>
+                <div class="chat-message">
+                    <div class="avatar"><i class="fas fa-headphones"></i></div>
+                    <div class="chat-bubble">
+                        <p>Обычно 2-3 дня на сведение, мастеринг — 1 день. Если нужно срочно — обсудим.</p>
+                        <span class="time">12:35</span>
+                    </div>
+                </div>
+                <div class="chat-message user">
+                    <div class="chat-bubble">
+                        <p>Сколько правок входит в стоимость?</p>
+                        <span class="time">12:36</span>
+                    </div>
+                    <div class="avatar"><i class="fas fa-user"></i></div>
+                </div>
+                <div class="chat-message">
+                    <div class="avatar"><i class="fas fa-headphones"></i></div>
+                    <div class="chat-bubble">
+                        <p>В пакет включено 2-3 правки, дополнительные — по договорённости.</p>
+                        <span class="time">12:37</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog section-padding" id="blog">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Полезные <span>статьи</span></h2>
+            <div class="blog-grid">
+                <a href="blog.html?article=1" class="blog-card" data-aos="fade-up">
+                    <h4>Как подготовить трек к сведению</h4>
+                    <p>Советы по экспорту дорожек и организации проекта.</p>
+                    <span>Читать →</span>
+                </a>
+                <a href="blog.html?article=2" class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Мастеринг для Spotify: что нужно знать</h4>
+                    <p>Громкость, LUFS и требования площадок.</p>
+                    <span>Читать →</span>
+                </a>
+                <a href="blog.html?article=3" class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Сведение в домашней студии</h4>
+                    <p>Базовые приёмы для DIY-музыкантов.</p>
+                    <span>Читать →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer><div class="container"><p>© 2026 White Sound. Качественный звук — наша страсть.</p></div></footer>
+
+    <div class="audio-popup" id="audioPopup">
+        <button class="audio-close" id="audioClose">&times;</button>
+        <h4 style="color:var(--white); margin-bottom:10px;">Демо треков</h4>
+        <audio controls>
+            <source src="#" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио.
+        </audio>
+    </div>
+
+    <button id="themeToggleFixed" aria-label="Переключить тему"><i class="fas fa-circle-half-stroke"></i></button>
+    <button id="scrollTop" aria-label="Наверх"><i class="fas fa-arrow-up"></i></button>
+    <button id="floatingTelegramBtn" class="floating-telegram" aria-label="Написать в Telegram"><i class="fab fa-telegram-plane"></i></button>
+    <button id="floatingShareBtn" class="floating-share" aria-label="Поделиться"><i class="fas fa-share-alt"></i></button>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <h3>Связаться со звукорежиссёром</h3>
+            <p>Нажмите, чтобы скопировать никнейм:</p>
+            <div class="contact-options"><div class="contact-item" data-copy="@Right_Chappa"><i class="fab fa-telegram-plane"></i><span>@Right_Chappa</span></div></div>
+            <div class="copy-feedback" id="orderCopyFeedback">Скопировано в буфер обмена</div>
+            <button class="modal-close" id="closeOrderModal">Закрыть</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="contactsModal">
+        <div class="modal">
+            <h3>Наши контакты</h3>
+            <p>Нажмите на контакт, чтобы скопировать</p>
+            <div class="contact-options">
+                <div class="contact-item" data-copy="@broffq"><i class="fab fa-telegram-plane"></i><span>@broffq</span><small style="margin-left:auto; color:var(--text-secondary);">Менеджер</small></div>
+                <div class="contact-item" data-copy="@Right_Chappa"><i class="fab fa-telegram-plane"></i><span>@Right_Chappa</span><small style="margin-left:auto; color:var(--text-secondary);">Звукорежиссёр</small></div>
+                <div class="contact-item" data-copy="+79268556065"><i class="fab fa-whatsapp"></i><span>+79268556065</span></div>
+            </div>
+            <div class="copy-feedback" id="contactsCopyFeedback">Скопировано в буфер обмена</div>
+            <button class="modal-close" id="closeContactsModal">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 100 });
+
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1500); });
+
+        window.addEventListener('scroll', () => {
+            const si = document.getElementById('scrollIndicator');
+            const st = window.pageYOffset;
+            const dh = document.documentElement.scrollHeight - window.innerHeight;
+            si.style.width = (st / dh) * 100 + '%';
+        });
+
+        const themeToggleFixed = document.getElementById('themeToggleFixed');
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'light') body.classList.add('light-theme');
+        themeToggleFixed.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            localStorage.setItem('theme', body.classList.contains('light-theme') ? 'light' : 'dark');
+        });
+
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || this.classList.contains('order-btn') || this.classList.contains('contacts-link')) return;
+                e.preventDefault();
+                document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let scrollY = window.pageYOffset;
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 100;
+                const sectionId = current.getAttribute('id');
+                const link = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+                if (link && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        const orderModal = document.getElementById('orderModal');
+        document.querySelectorAll('.order-btn').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); orderModal.classList.add('active'); }));
+        document.getElementById('closeOrderModal').addEventListener('click', () => orderModal.classList.remove('active'));
+        orderModal.addEventListener('click', (e) => { if (e.target === orderModal) orderModal.classList.remove('active'); });
+
+        const contactsModal = document.getElementById('contactsModal');
+        document.querySelectorAll('.contacts-link').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); contactsModal.classList.add('active'); }));
+        document.getElementById('closeContactsModal').addEventListener('click', () => contactsModal.classList.remove('active'));
+        contactsModal.addEventListener('click', (e) => { if (e.target === contactsModal) contactsModal.classList.remove('active'); });
+
+        function copyToClipboard(text, feedbackElement) {
+            navigator.clipboard.writeText(text).then(() => { feedbackElement.classList.add('show'); setTimeout(() => feedbackElement.classList.remove('show'), 2000); })
+            .catch(() => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); feedbackElement.classList.add('show'); setTimeout(() => feedbackElement.classList.remove('show'), 2000); });
+        }
+        document.querySelector('#orderModal .contact-item').addEventListener('click', function() { copyToClipboard(this.getAttribute('data-copy'), document.getElementById('orderCopyFeedback')); });
+        document.querySelectorAll('#contactsModal .contact-item').forEach(btn => btn.addEventListener('click', function() { copyToClipboard(this.getAttribute('data-copy'), document.getElementById('contactsCopyFeedback')); }));
+
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('visible', window.scrollY > 500); });
+        scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        document.getElementById('floatingTelegramBtn').addEventListener('click', () => { window.open('https://t.me/Right_Chappa', '_blank'); });
+        document.getElementById('floatingShareBtn').addEventListener('click', () => { if (navigator.share) { navigator.share({ title: 'White Sound', url: window.location.href }); } else { alert('Скопируйте ссылку: ' + window.location.href); } });
+
+        document.querySelectorAll('.service-card').forEach(card => { card.addEventListener('click', () => { document.getElementById('audioPopup').classList.add('active'); }); });
+        document.getElementById('audioClose').addEventListener('click', () => { document.getElementById('audioPopup').classList.remove('active'); });
+
+        const second = 1000, minute = 60 * second, hour = 60 * minute, day = 24 * hour;
+        let endTime = new Date(localStorage.getItem('timerEnd') || (() => { const d = new Date(); d.setDate(d.getDate() + 2); localStorage.setItem('timerEnd', d); return d; })());
+        function updateTimer() {
+            const now = new Date();
+            const diff = endTime - now;
+            if (diff <= 0) { document.getElementById('timer').innerHTML = 'Акция завершена!'; return; }
+            const days = Math.floor(diff / day);
+            const hours = Math.floor((diff % day) / hour);
+            const minutes = Math.floor((diff % hour) / minute);
+            const seconds = Math.floor((diff % minute) / second);
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+        let mouse = { x: -1000, y: -1000 };
+        function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; initParticles(); }
+        function initParticles() {
+            particles = [];
+            const step = 55;
+            const cols = Math.floor(width / step) + 1;
+            const rows = Math.floor(height / step) + 1;
+            for (let i = 0; i < cols; i++) { for (let j = 0; j < rows; j++) { particles.push({ x: i * step + (Math.random() - 0.5) * 8, y: j * step + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 0.15, vy: (Math.random() - 0.5) * 0.15 }); } }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            const isLight = document.body.classList.contains('light-theme');
+            ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.07)';
+            ctx.lineWidth = 0.8;
+            for (let i = 0; i < particles.length; i++) { const p = particles[i]; for (let j = i + 1; j < particles.length; j++) { const q = particles[j]; const dx = p.x - q.x; const dy = p.y - q.y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < 100) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } } }
+            ctx.fillStyle = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)';
+            for (let p of particles) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill(); }
+            if (mouse.x > 0 && mouse.y > 0) { for (let p of particles) { const dx = p.x - mouse.x; const dy = p.y - mouse.y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < 130) { ctx.fillStyle = isLight ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.07)'; ctx.lineWidth = 0.8; } } }
+            for (let p of particles) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > width) p.vx *= -1; if (p.y < 0 || p.y > height) p.vy *= -1; }
+            requestAnimationFrame(draw);
+        }
+        document.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        document.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    </script>
+</body>
+</html>
