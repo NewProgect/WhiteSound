@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
+        /* ——— базовые переменные ——— */
         :root {
             --bg: #000000;
             --surface: #111111;
@@ -422,7 +423,6 @@
             z-index: 2;
         }
 
-        /* Таймер (компактный) */
         .timer {
             text-align: center; margin: 10px 0 30px; font-size: 1.2rem;
             color: var(--white); font-weight: 500;
@@ -567,7 +567,6 @@
         @keyframes floatPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); } 70% { box-shadow: 0 0 0 18px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
         .floating-telegram:hover, .floating-share:hover { transform: scale(1.15); animation: none; }
 
-        /* Кнопка FAQ слева снизу */
         .floating-faq {
             position: fixed; left: 30px; bottom: 30px; width: 50px; height: 50px;
             border-radius: 50%; background: var(--white); color: var(--bg);
@@ -612,7 +611,7 @@
 
         footer { background: var(--footer-bg); padding: 60px 0 35px; color: var(--text-secondary); border-top: 1px solid var(--border); }
 
-        /* ========== АДАПТИВНОСТЬ ========== */
+        /* ========== АДАПТИВНОСТЬ (оптимизирована для мобильных) ========== */
         @media (max-width: 992px) {
             .section-title { font-size: 2.4rem; margin-bottom: 40px; }
             .services-grid, .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
@@ -672,23 +671,102 @@
             .floating-faq { left: 20px; bottom: 20px; }
         }
 
+        /* ——— ДОПОЛНИТЕЛЬНАЯ ОПТИМИЗАЦИЯ ДЛЯ ТЕЛЕФОНОВ (≤ 480px) ——— */
         @media (max-width: 480px) {
-            .header-inner { height: 64px; }
-            .logo { font-size: 1.6rem; }
-            .btn-outline { padding: 6px 16px; font-size: 0.8rem; }
+            .header-inner { height: 60px; }
+            .logo { font-size: 1.4rem; }
+            .btn-outline { padding: 6px 14px; font-size: 0.7rem; letter-spacing: 0.5px; }
 
-            .hero-text h1 { font-size: 2rem; }
-            .hero-text p { font-size: 1rem; }
+            .hero { padding: 80px 0 40px; }
+            .hero-text h1 { font-size: 1.8rem; margin-bottom: 16px; }
+            .hero-text p { font-size: 0.95rem; margin-bottom: 24px; }
+            .btn-primary { padding: 12px 24px; font-size: 0.9rem; }
+            .btn-secondary { padding: 10px 20px; font-size: 0.9rem; }
 
-            .timer { font-size: 1rem; }
-            .timer span { padding: 3px 8px; }
+            .section-padding { padding: 40px 0; }
+            .section-title { font-size: 1.8rem; margin-bottom: 24px; }
 
-            .price-wrapper { gap: 8px; }
-            .price { font-size: 2rem; }
-            .old-price { font-size: 1rem; }
+            .counters { padding: 30px 0; }
+            .counter-item .number { font-size: 2rem; }
+            .counter-item p { font-size: 0.85rem; }
 
-            .footer-grid { grid-template-columns: 1fr; }
+            .services-grid { gap: 16px; }
+            .service-card { padding: 20px 16px; }
+            .service-card i { font-size: 2rem; margin-bottom: 12px; }
+            .service-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+            .service-card p { font-size: 0.9rem; }
+
+            .pricing-grid { gap: 16px; }
+            .price-card { padding: 20px 16px; }
+            .price-card h3 { font-size: 1.4rem; }
+            .price { font-size: 1.8rem; }
+            .old-price { font-size: 0.9rem; }
+            .price-wrapper { gap: 8px; margin: 6px 0 14px; }
+            .price-card ul li { padding: 8px 0; font-size: 0.9rem; }
+            .price-card .btn-outline { padding: 6px 16px; font-size: 0.75rem; }
+            .badge, .discount-badge { font-size: 0.6rem; padding: 2px 8px; }
+
+            .timer { font-size: 1rem; margin: 6px 0 20px; }
+            .timer span { padding: 2px 6px; font-size: 0.9rem; }
+
+            .steps { gap: 12px; }
+            .step { flex: 0 1 160px; padding: 16px 12px; }
+            .step .step-number { width: 40px; height: 40px; font-size: 1.2rem; margin-bottom: 12px; }
+            .step h4 { font-size: 1rem; }
+            .step p { font-size: 0.85rem; }
+            .step .step-detail { width: 180px; font-size: 0.8rem; padding: 8px 14px; }
+
+            .testimonials-grid { gap: 16px; }
+            .testimonial-card { padding: 20px 16px; }
+            .testimonial-card blockquote { font-size: 0.9rem; margin-bottom: 16px; }
+            .author-avatar { width: 36px; height: 36px; font-size: 0.8rem; }
+            .author-info strong { font-size: 0.85rem; }
+
+            .blog-grid { gap: 16px; }
+            .blog-card { padding: 20px; }
+            .blog-card h4 { font-size: 1.1rem; }
+            .blog-card p { font-size: 0.9rem; }
+
+            .cta-banner { padding: 40px 0; }
+            .cta-banner h2 { font-size: 1.6rem; }
+            .cta-banner p { font-size: 0.95rem; margin-bottom: 24px; }
+            .cta-banner .btn-primary { padding: 12px 28px; font-size: 0.9rem; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+            .footer-brand p { font-size: 0.85rem; }
+            .footer-col h4 { font-size: 0.8rem; margin-bottom: 12px; }
+            .footer-col a { font-size: 0.85rem; }
             .footer-bottom { flex-direction: column; text-align: center; }
+
+            /* Модалки */
+            .modal { padding: 30px 20px; }
+            .modal h3 { font-size: 1.6rem; }
+            .modal p { font-size: 0.95rem; }
+            .contact-item { padding: 12px 16px; font-size: 0.9rem; }
+            .contact-item i { font-size: 1.3rem; }
+            .modal-close { padding: 10px 24px; font-size: 0.9rem; }
+
+            /* Фиксированные кнопки меньше */
+            #scrollTop, #themeToggleFixed, .floating-telegram, .floating-share, .floating-faq {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            #scrollTop { right: 16px; bottom: 16px; }
+            #themeToggleFixed { right: 16px; bottom: 70px; }
+            .floating-telegram { right: 16px; bottom: 120px; }
+            .floating-share { right: 16px; bottom: 170px; }
+            .floating-faq { left: 16px; bottom: 16px; }
+        }
+
+        /* Для очень маленьких экранов (≤ 400px) */
+        @media (max-width: 400px) {
+            .hero-text h1 { font-size: 1.5rem; }
+            .section-title { font-size: 1.5rem; }
+            .price { font-size: 1.5rem; }
+            .btn-primary { padding: 10px 18px; font-size: 0.8rem; }
+            .btn-outline { padding: 4px 12px; font-size: 0.65rem; }
+            .container { padding: 0 16px; }
         }
     </style>
 </head>
@@ -955,7 +1033,6 @@
     <button id="scrollTop" aria-label="Наверх"><i class="fas fa-arrow-up"></i></button>
     <button id="floatingTelegramBtn" class="floating-telegram" aria-label="Написать в Telegram"><i class="fab fa-telegram-plane"></i></button>
     <button id="floatingShareBtn" class="floating-share" aria-label="Поделиться"><i class="fas fa-share-alt"></i></button>
-    <!-- Кнопка FAQ слева снизу -->
     <a href="faq.html" class="floating-faq" aria-label="Частые вопросы"><i class="fas fa-question"></i></a>
 
     <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
